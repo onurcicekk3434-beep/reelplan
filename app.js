@@ -120,18 +120,48 @@ async function requestPlan(input) {
   await wait(260);
   setLoading(true, "Niş, ton ve hedef kitleyle strateji kuruluyor...");
 
-  const response = await fetch("/api/generate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(input)
-  });
+  let response;
+  try {
+    response = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input)
+    });
+  } catch {
+    throw new Error("AI endpoint'ine ulaşılamadı. Siteyi Vercel üzerinden açtığından ve deploy'un tamamlandığından emin ol.");
+  }
 
-  const payload = await response.json().catch(() => ({}));
+  const raw = await response.text();
+  const payload = parsePayload(raw);
   if (!response.ok) {
-    throw new Error(payload.message || "AI plan üretimi başarısız oldu.");
+    throw new Error(payload.message || readableHttpError(response.status, raw));
   }
 
   return payload;
+}
+
+function parsePayload(raw) {
+  try {
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function readableHttpError(status, raw) {
+  if (status === 401) {
+    return "AI endpoint 401 yetki hatası verdi. Vercel'de deployment protection / authentication açıksa kapat veya API route'a erişimi public yap.";
+  }
+  if (status === 404) {
+    return "AI endpoint bulunamadı. GitHub/Vercel deploy içinde api/generate.js dosyası yok veya henüz redeploy edilmedi.";
+  }
+  if (status === 500) {
+    return "AI endpoint sunucuda hata verdi. Vercel Logs bölümünden /api/generate hatasını kontrol et.";
+  }
+  if (raw && raw.trim().startsWith("<")) {
+    return `AI endpoint JSON yerine HTML döndürdü. HTTP ${status}. Vercel route/deploy ayarını kontrol et.`;
+  }
+  return `AI plan üretimi başarısız oldu. HTTP ${status}.`;
 }
 
 function renderPlan(plan) {
