@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ReelPlan Studio - 30 Günlük Instagram İçerik Planı</title>
+    <meta
+      name="description"
+      content="Instagram sayfan için 30 günlük Reels içerik planını, hook, ekran yazısı, caption, story ve video fikriyle birlikte üret."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ReelPlan Studio ana sayfa">
+          <span class="brand-mark" aria-hidden="true">RP</span>
+          <span>
+            <strong>ReelPlan Studio</strong>
+            <small>30 günlük Reels planı</small>
+          </span>
+        </a>
+        <div class="top-actions" aria-label="Sayfa işlemleri">
+          <button class="ghost-button" id="sampleButton" type="button">Örnek Doldur</button>
+          <button class="ghost-button" id="resetButton" type="button">Temizle</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <form class="control-panel" id="plannerForm">
+          <div class="panel-heading">
+            <p>Plan ayarları</p>
+            <h1>Sayfan için 30 günlük içerik takvimi üret.</h1>
+          </div>
+
+          <label class="field">
+            <span>Sayfa adı</span>
+            <input id="pageName" type="text" placeholder="Örn. Felsefi Zihin">
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Niş</span>
+              <select id="niche"></select>
+            </label>
+            <label class="field">
+              <span>Hesap tonu</span>
+              <select id="tone"></select>
+            </label>
+            <label class="field">
+              <span>Hedef kitle</span>
+              <select id="audience"></select>
+            </label>
+            <label class="field">
+              <span>İçerik amacı</span>
+              <select id="goal"></select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Sayfanın ana konusu</span>
+            <textarea
+              id="brief"
+              rows="4"
+              required
+              placeholder="Örn. yalnızlık, gece, sessizlik, iç hesaplaşma ve kısa felsefi sözler"
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>İstemediğin tarz</span>
+            <input id="avoid" type="text" placeholder="Örn. aşırı uzun, yapay, bağıran motivasyon dili">
+          </label>
+
+          <button class="primary-button" type="submit">30 İçerik Fikri Üret</button>
+
+          <div class="note">
+            <strong>AI mod</strong>
+            <span>Plan gerçek AI endpoint'iyle hazırlanır. API key tarayıcıda görünmez; Vercel ortam değişkeninde durur.</span>
+          </div>
+        </form>
+
+        <section class="output-panel" aria-live="polite">
+          <div class="output-hero">
+            <div>
+              <p class="eyebrow">İçerik takvimi</p>
+              <h2 id="planTitle">Plan hazır değil.</h2>
+              <p id="planSummary">Niş, ton ve hedef kitleyi seç; tablo tek tıkla oluşsun.</p>
+            </div>
+            <div class="preview-card" aria-hidden="true">
+              <span></span>
+              <strong>30</strong>
+              <small>gün</small>
+            </div>
+          </div>
+
+          <div class="strategy-strip">
+            <div>
+              <span>Odak</span>
+              <strong id="focusMetric">--</strong>
+            </div>
+            <div>
+              <span>İlk 2 saniye</span>
+              <strong id="hookMetric">--</strong>
+            </div>
+            <div>
+              <span>Story ritmi</span>
+              <strong id="storyMetric">--</strong>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button class="secondary-button" id="copyButton" type="button" disabled>Tabloyu Kopyala</button>
+            <button class="secondary-button" id="downloadButton" type="button" disabled>CSV İndir</button>
+          </div>
+
+          <div class="loading-state" id="loadingState" hidden>
+            <div class="loader" aria-hidden="true"></div>
+            <div>
+              <strong>Plan hazırlanıyor</strong>
+              <p id="loadingText">Ana konu okunuyor...</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gün</th>
+                  <th>Hook</th>
+                  <th>Ekran Yazısı</th>
+                  <th>Caption</th>
+                  <th>Story</th>
+                  <th>Video Fikri</th>
+                </tr>
+              </thead>
+              <tbody id="planBody">
+                <tr>
+                  <td colspan="6">Plan oluşturulunca 30 günlük tablo burada görünecek.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
